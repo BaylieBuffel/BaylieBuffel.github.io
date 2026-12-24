@@ -256,3 +256,118 @@ const KEYS = [["Esc","escape",72,29,28,28],["F1","f1",127,29,28,28],["F2","f2",1
   svg.addEventListener('pointermove', follow);
   svg.addEventListener('pointerdown', follow);
 }
+
+/* ---------- Dotfiles ---------- */
+{
+  const section = $('#dotfiles'), desk = $('#desk'), walls = $('#walls'), tiles = $('#tiles'), papers = $('#papers');
+
+  // wash: page background, accent: borders and bars, deep: window background.
+  const WALLPAPERS = [
+    { name: 'Dunes', wash: '#ff9f87', accent: '#ffb199', deep: '#35152b', shades: ['#35152b', '#7c2b4b', '#d9535a', '#ff9f87', '#ffd9a8'],
+      art: '<path fill="#ff9f87" d="M0 0h160v90H0z"/><circle cx="112" cy="34" r="17" fill="#ffe3b5"/><path fill="#d9535a" d="M0 50Q40 28 84 50T160 42V90H0z"/><path fill="#7c2b4b" d="M0 66Q50 44 92 66T160 60V90H0z"/><path fill="#35152b" d="M0 82Q60 62 160 80V90H0z"/>' },
+    { name: 'Tide', wash: '#7fd0f5', accent: '#7ee0ff', deep: '#0a2547', shades: ['#0a2547', '#125a92', '#2a94c9', '#7fd0f5', '#f3fbff'],
+      art: '<path fill="#f3fbff" d="M0 0h160v90H0z"/><path fill="#7fd0f5" d="M0 26q20-14 40 0t40 0 40 0 40 0V90H0z"/><path fill="#2a94c9" d="M-10 44q20-14 40 0t40 0 40 0 40 0 40 0V90H-10z"/><path fill="#125a92" d="M0 60q20-14 40 0t40 0 40 0 40 0V90H0z"/><path fill="#0a2547" d="M-10 77q20-14 40 0t40 0 40 0 40 0 40 0V90H-10z"/>' },
+    { name: 'Peaks', wash: '#cba8ff', accent: '#d9b8ff', deep: '#21124d', shades: ['#21124d', '#4c2f96', '#8a5be0', '#cba8ff', '#ffd6f4'],
+      art: '<path fill="#8a5be0" d="M0 0h160v90H0z"/><circle cx="42" cy="26" r="12" fill="#ffd6f4"/><path fill="#cba8ff" d="M0 68l34-26 22 16 38-42 30 34 14-12 22 22v30H0z"/><path fill="#4c2f96" d="M0 78l26-18 26 16 34-28 30 26 20-14 24 18v12H0z"/><path fill="#21124d" d="M0 90l40-14 34 8 44-16 42 14v8z"/>' },
+    { name: 'Moss', wash: '#c5e36b', accent: '#d3f06f', deep: '#11301f', shades: ['#11301f', '#256a3c', '#5fa845', '#c5e36b', '#f7ffd0'],
+      art: '<path fill="#c5e36b" d="M0 0h160v90H0z"/><circle cx="24" cy="78" r="40" fill="#5fa845"/><circle cx="132" cy="20" r="26" fill="#f7ffd0"/><circle cx="92" cy="88" r="38" fill="#256a3c"/><circle cx="150" cy="84" r="30" fill="#5fa845"/><circle cx="50" cy="104" r="34" fill="#11301f"/><circle cx="124" cy="106" r="30" fill="#11301f"/>' },
+  ];
+  const svg = (w) => `<svg viewBox="0 0 160 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${w.art}</svg>`;
+  const setWallpaper = (w) => {
+    for (const k of ['wash', 'accent', 'deep']) section.style.setProperty(`--${k}`, w[k]);
+    w.shades.forEach((c, i) => section.style.setProperty(`--s${i}`, c));
+    while (walls.children.length > 1) walls.firstChild.remove();
+    walls.insertAdjacentHTML('beforeend', svg(w));
+  };
+  WALLPAPERS.forEach((w, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = svg(w);
+    b.setAttribute('aria-label', w.name);
+    b.setAttribute('aria-pressed', i === 0);
+    b.onclick = () => {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      press(papers, b);
+      setWallpaper(w);
+    };
+    papers.append(b);
+  });
+  setWallpaper(WALLPAPERS[0]);
+
+  const bind = (keys, what) => `<p class="bind"><span>${what}</span><em>${keys}</em></p>`;
+  const APPS = [
+    '<div><p><em>~/Dotfiles</em> ./install.sh</p><p class="big">Dotfiles</p><p><em>Device</em> desktop</p><p><em>OS</em> CachyOS</p><p><em>Desktop</em> Hyprland</p><p><em>Shell</em> Quickshell</p></div>',
+    `<div>${bind('Super Return', 'Open terminal')}${bind('Super Q', 'Close window')}${bind('Super Space', 'Start menu')}${bind('Super Shift W', 'Wallpaper picker')}${bind('Super A', 'Quick access menu')}${bind('Super /', 'Keybinds')}</div>`,
+    `<div class="shades">${[0, 1, 2, 3, 4].map((i) => `<i style="background:var(--s${i})"></i>`).join('')}</div>`,
+    '<div><p><em>Modules</em></p><p>Keyboard lighting</p><p>Mouse lighting</p><p>Case fans</p><p>Cooler screen</p><p>Deskflow</p></div>',
+  ];
+
+  // Dwindle: each new window takes half of the last one, along its longer side.
+  let open = [];
+  const layout = () => {
+    let x = 0, y = 0, w = 100, h = 100;
+    const ratio = tiles.clientWidth / tiles.clientHeight;
+    open.forEach(({ el }, i) => {
+      let tw = w, th = h, nx = x, ny = y;
+      if (i < open.length - 1) {
+        if (w * ratio >= h) { tw = w /= 2; nx += tw; } else { th = h /= 2; ny += th; }
+      }
+      Object.assign(el.style, { left: `${x}%`, top: `${y}%`, width: `${tw}%`, height: `${th}%` });
+      x = nx; y = ny;
+    });
+    $('#win-open').disabled = open.length === APPS.length;
+    $('#win-close').disabled = !open.length;
+  };
+  const focus = (win) => { for (const o of open) o.el.classList.toggle('focus', o === win); };
+  const openWindow = () => {
+    const app = APPS.findIndex((_, i) => !open.some((o) => o.app === i));
+    if (app < 0) return;
+    const el = document.createElement('div');
+    el.className = 'tile out';
+    el.innerHTML = APPS[app];
+    const win = { app, el };
+    el.onpointerenter = () => focus(win);
+    tiles.append(el);
+    open.push(win);
+    layout();
+    focus(win);
+    el.offsetWidth; // Start from the small state so it grows in.
+    el.classList.remove('out');
+  };
+  const closeWindow = () => {
+    const win = open.find((o) => o.el.classList.contains('focus'));
+    if (!win) return;
+    open = open.filter((o) => o !== win);
+    win.el.classList.add('out');
+    setTimeout(() => win.el.remove(), calm ? 0 : 350);
+    layout();
+    focus(open.at(-1));
+  };
+  // Windows open one by one the first time the desktop scrolls into view.
+  let timers = [];
+  const settle = () => { timers.forEach(clearTimeout); timers = []; };
+  $('#win-open').onclick = () => { settle(); openWindow(); };
+  $('#win-close').onclick = () => { settle(); closeWindow(); };
+  new ResizeObserver(layout).observe(tiles);
+  const intro = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    intro.disconnect();
+    for (let i = 0; i < 3; i++) {
+      if (calm) openWindow();
+      else timers.push(setTimeout(openWindow, 250 + i * 380));
+    }
+  }, { threshold: 0.35 });
+  intro.observe(desk);
+
+  const clock = () => { $('#bar-clock').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+  clock();
+  setInterval(clock, 1000);
+
+  const bars = Array.from({ length: 40 }, () => $('#cava').appendChild(document.createElement('i')));
+  const dance = (t) => bars.forEach((b, i) => {
+    const v = Math.sin(t / 310 + i * 0.55) + Math.sin(t / 190 - i * 0.9) + Math.sin(t / 530 + i * 0.21);
+    b.style.transform = `scaleY(${0.12 + 0.13 * (v + 3)})`;
+  });
+  dance(900);
+  if (!calm) whileVisible(desk, dance);
+}

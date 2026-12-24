@@ -107,13 +107,33 @@
       </div>
     </article>
 
-    <section class="dotfiles" aria-labelledby="dots">
-      <h2 id="dots">Dotfiles</h2>
-      <ul>
-        <li><a href="https://github.com/BaylieBuffel/Dotfiles">Dotfiles</a><p>A minimal Hyprland and Quickshell setup for my desktop PC and Steam Deck on CachyOS. One installer lets you pick the device and the modules you want.</p></li>
-        <li><a href="https://github.com/BaylieBuffel/Keyboard-keyd-conf">Keyboard-keyd-conf</a><p>A keyd config for the Womier SK80 that makes the top row send F1 to F12 instead of media and brightness keys.</p></li>
-      </ul>
-    </section>
+    <article class="project dotfiles" id="dotfiles" aria-labelledby="dots">
+      <div class="desk" id="desk" role="img" aria-label="Drawing of a tiled Hyprland desktop. Its colours follow the chosen wallpaper.">
+        <div class="walls" id="walls"></div>
+        <div class="cava" id="cava"></div>
+        <div class="bar"><span class="spaces"><b>1</b><i>2</i><i>3</i></span><span id="bar-clock"></span></div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="desk-tools">
+        <div class="papers" id="papers" role="group" aria-label="Wallpaper"></div>
+        <p>Pick a wallpaper and everything follows its colours.</p>
+        <div class="choices">
+          <button type="button" id="win-open">Open a window</button>
+          <button type="button" id="win-close">Close a window</button>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <h2 id="dots">Dotfiles</h2>
+          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/Dotfiles">View Dotfiles on GitHub</a></p>
+        </div>
+        <div class="copy">
+          <p>The minimal Hyprland and Quickshell setup I run on my desktop PC and Steam Deck, both on CachyOS. One installer lets you pick the device and the modules you want.</p>
+          <p>A new wallpaper recolours the window borders, the bar and the apps. With the right modules, the keyboard, mouse and case fans change too.</p>
+          <p>There’s also <a href="https://github.com/BaylieBuffel/Keyboard-keyd-conf">Keyboard-keyd-conf</a>, a keyd config for the Womier SK80 that makes the top row send F1 to F12 instead of media and brightness keys.</p>
+        </div>
+      </div>
+    </article>
 
     <section class="music" id="music" aria-labelledby="mus">
       <h2 id="mus">I make music too</h2>
