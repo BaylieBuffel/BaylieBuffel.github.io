@@ -195,9 +195,6 @@ a { color: inherit; text-underline-offset: 0.2em; }
 .dotfiles li p { margin: 0.1em 0 0; }
 .music { background: var(--ink); color: #fff; }
 .music .copy { font-size: 1.3rem; }
-.music .button { background: var(--pink); color: var(--ink); box-shadow: 0 5px 0 #b06aa1; }
-.music .button:active { box-shadow: 0 1px 0 #b06aa1; }
-.music :focus-visible { outline-color: #fff; }
 
 footer { padding: 36px var(--gutter); }
 footer p { margin: 0 0 0.4em; }
