@@ -8,51 +8,65 @@
   <meta property="og:title" content="Baylie Buffel">
   <meta property="og:description" content="Linux drivers, a Satisfactory mod, a Steam Deck plugin, and electronic music.">
   <meta property="og:url" content="https://bayliebuffel.com/">
-  <meta name="theme-color" content="#B9C2FF">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231A1F4B'/%3E%3Crect x='5' y='4' width='22' height='20' rx='5' fill='%23F546FF'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#35152B">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2335152B'/%3E%3Crect x='5' y='4' width='22' height='20' fill='%23FFB199'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
 
-  <header class="hero">
-    <nav class="top" aria-label="Main">
-      <a class="name" href="/">Baylie Buffel</a>
-      <ul>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#music">Music</a></li>
-        <li><a href="https://github.com/BaylieBuffel">GitHub</a></li>
-      </ul>
-    </nav>
-    <h1>I make hardware work on Linux when its maker didn’t.</h1>
-    <p class="lede">I’m Baylie. I write drivers, game mods and desktop setups, and I make electronic music.</p>
+  <div class="page-wall" aria-hidden="true"><div class="walls"></div><div class="cava"></div></div>
+
+  <nav class="topbar" aria-label="Main">
+    <ul class="spaces" id="spaces">
+      <li><a href="#home"><b>1</b> <span>Home</span></a></li>
+      <li><a href="#keyboard"><b>2</b> <span>Keyboard</span></a></li>
+      <li><a href="#cooler"><b>3</b> <span>Cooler</span></a></li>
+      <li><a href="#belts-mod"><b>4</b> <span>Belts</span></a></li>
+      <li><a href="#deskflow"><b>5</b> <span>Deskflow</span></a></li>
+      <li><a href="#dotfiles"><b>6</b> <span>Dotfiles</span></a></li>
+      <li><a href="#music"><b>7</b> <span>Music</span></a></li>
+    </ul>
+    <div class="papers" role="group" aria-label="Wallpaper"></div>
+    <span class="clock" aria-hidden="true"></span>
+  </nav>
+
+  <header class="space hero" id="home">
+    <div class="win title">
+      <p class="name">Baylie Buffel</p>
+      <h1>I make hardware work on Linux when its maker didn’t.</h1>
+    </div>
+    <div class="win lede">
+      <p>I’m Baylie. I write drivers, game mods and desktop setups, and I make electronic music.</p>
+      <p class="actions"><a class="button" href="https://github.com/BaylieBuffel">Baylie on GitHub</a></p>
+    </div>
   </header>
 
-  <main id="projects">
-    <article class="project keyboard" aria-labelledby="sk80">
-      <div class="board-wrap">
+  <main id="projects" tabindex="-1">
+    <article class="space keyboard" id="keyboard" aria-labelledby="sk80">
+      <div class="win board-win">
         <div class="board" id="board" role="img" aria-label="Interactive drawing of the Womier SK80 keyboard. Keys light up when you type or drag across them."></div>
-      </div>
       <div class="board-tools">
         <p>Type, or drag across the keys to paint them.</p>
         <div class="swatches" id="swatches" role="group" aria-label="Paint colour"></div>
         <button class="plain" id="clear" type="button">Clear the keys</button>
       </div>
+      </div>
       <div class="split">
-        <div>
+        <div class="win">
           <h2 id="sk80">Womier SK80 driver</h2>
           <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/womier-sk80">View womier-sk80 on GitHub</a></p>
         </div>
-        <div class="copy">
+        <div class="win copy">
           <p>The software for this keyboard only runs on Windows. I watched what it sent over USB and wrote a native Linux driver from that.</p>
           <p>It sets all 22 lighting effects, colours single keys, remaps both layers, and puts images or GIFs on the keyboard’s 160×96 screen. Use the desktop app or the <code>sk80ctl</code> command.</p>
         </div>
       </div>
     </article>
 
-    <article class="project cooler" aria-labelledby="tuf">
-      <div class="stage">
+    <article class="space cooler" id="cooler" aria-labelledby="tuf">
+      <div class="win stage">
         <div class="pump"><div class="lcd" id="lcd" role="img" aria-label="Preview of the cooler screen"></div></div>
         <div class="choices" id="layouts" role="group" aria-label="Screen layout">
           <button type="button" data-layout="dashboard" aria-pressed="true">Dashboard</button>
@@ -62,7 +76,7 @@
         </div>
         <p class="note">The clock is yours. The temperatures are samples.</p>
       </div>
-      <div class="copy">
+      <div class="win copy">
         <h2 id="tuf">TUF-LCD</h2>
         <p>The ASUS TUF GAMING LC III 360 ARGB cooler has a 320×320 screen on the pump. This drives it from Linux.</p>
         <p>Show system stats, a clock, the song you’re playing, or your own images, GIFs and videos. One script installs it on Arch, Debian, Fedora or openSUSE based systems, and there’s an app for changing the design with a live preview.</p>
@@ -70,13 +84,13 @@
       </div>
     </article>
 
-    <article class="project belts" aria-labelledby="belt">
-      <div class="stage">
+    <article class="space belts" id="belts-mod" aria-labelledby="belt">
+      <div class="win stage">
         <svg id="belts" viewBox="0 0 640 400" role="img" aria-label="A conveyor run from a miner through a splitter to three machines"></svg>
         <div class="choices" id="marks" role="group" aria-label="Belt mark"></div>
         <p class="note" id="rate" aria-live="polite"></p>
       </div>
-      <div class="copy">
+      <div class="win copy">
         <h2 id="belt">Belt Upgrade</h2>
         <p>A Satisfactory mod. Aim at one belt, pick a mark, and the whole connected run upgrades at once, through splitters and mergers and up to the machines at each end.</p>
         <p>You pay the normal cost and get the old belts refunded. It checks you can afford the full run before touching the first belt.</p>
@@ -85,8 +99,8 @@
       </div>
     </article>
 
-    <article class="project deck" aria-labelledby="flow">
-      <div class="stage">
+    <article class="space deck" id="deskflow" aria-labelledby="flow">
+      <div class="win stage">
         <svg id="flow-demo" viewBox="0 0 640 400" role="img" aria-label="A mouse pointer moving from a desktop monitor onto a Steam Deck">
           <rect class="shell" x="24" y="60" width="318" height="206" rx="12"/>
           <path class="shell" d="M160 266h46l8 50h-62z"/><rect class="shell" x="118" y="312" width="130" height="12" rx="6"/>
@@ -99,7 +113,7 @@
         </svg>
         <p class="note">Move across the picture: one mouse, two screens.</p>
       </div>
-      <div class="copy">
+      <div class="win copy">
         <h2 id="flow">Deskflow Autostart</h2>
         <p>Deskflow shares one mouse and keyboard between computers. This Decky plugin starts it when your Steam Deck enters Gaming Mode.</p>
         <p>Choose whether the Deck connects to another computer or accepts connections, set the address, and start, stop or restart it, all from the Decky panel.</p>
@@ -107,27 +121,29 @@
       </div>
     </article>
 
-    <article class="project dotfiles" id="dotfiles" aria-labelledby="dots">
+    <article class="space dotfiles" id="dotfiles" aria-labelledby="dots">
+      <div class="win desk-win">
       <div class="desk" id="desk" role="img" aria-label="Drawing of a tiled Hyprland desktop. Its colours follow the chosen wallpaper.">
-        <div class="walls" id="walls"></div>
-        <div class="cava" id="cava"></div>
-        <div class="bar"><span class="spaces"><b>1</b><i>2</i><i>3</i></span><span id="bar-clock"></span></div>
+        <div class="walls"></div>
+        <div class="cava"></div>
+        <div class="bar"><span class="spaces"><b>1</b><i>2</i><i>3</i></span><span class="clock"></span></div>
         <div class="tiles" id="tiles"></div>
       </div>
       <div class="desk-tools">
-        <div class="papers" id="papers" role="group" aria-label="Wallpaper"></div>
-        <p>Pick a wallpaper and everything follows its colours.</p>
+        <div class="papers" role="group" aria-label="Wallpaper"></div>
+        <p>Pick a wallpaper and this whole site follows its colours.</p>
         <div class="choices">
           <button type="button" id="win-open">Open a window</button>
           <button type="button" id="win-close">Close a window</button>
         </div>
       </div>
+      </div>
       <div class="split">
-        <div>
+        <div class="win">
           <h2 id="dots">Dotfiles</h2>
           <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/Dotfiles">View Dotfiles on GitHub</a></p>
         </div>
-        <div class="copy">
+        <div class="win copy">
           <p>The minimal Hyprland and Quickshell setup I run on my desktop PC and Steam Deck, both on CachyOS. One installer lets you pick the device and the modules you want.</p>
           <p>A new wallpaper recolours the window borders, the bar and the apps. With the right modules, the keyboard, mouse and case fans change too.</p>
           <p>There’s also <a href="https://github.com/BaylieBuffel/Keyboard-keyd-conf">Keyboard-keyd-conf</a>, a keyd config for the Womier SK80 that makes the top row send F1 to F12 instead of media and brightness keys.</p>
@@ -135,15 +151,15 @@
       </div>
     </article>
 
-    <section class="music" id="music" aria-labelledby="mus">
-      <h2 id="mus">I make music too</h2>
-      <div class="copy">
+    <section class="space music" id="music" aria-labelledby="mus">
+      <div class="win"><h2 id="mus">I make music too</h2></div>
+      <div class="win copy">
         <p>Ambient textures, experimental tones and gentle noise, made with synths I build from scratch.</p>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="win">
     <p>Questions, bookings or bug reports: <a href="mailto:info@bayliebuffel.com">info@bayliebuffel.com</a></p>
     <p>Unofficial projects, not affiliated with Womier, ASUS, Coffee Stain or Valve.</p>
   </footer>
