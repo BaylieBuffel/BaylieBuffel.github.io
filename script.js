@@ -338,7 +338,7 @@ const KEYS = [["Esc","escape",72,29,28,28],["F1","f1",127,29,28,28],["F2","f2",1
 
   const bind = (keys, what) => `<p class="bind"><span>${what}</span><em>${keys}</em></p>`;
   const APPS = [
-    '<div><p><em>~/Dotfiles</em> ./install.sh</p><p class="big">Dotfiles</p><p><em>Device</em> desktop</p><p><em>OS</em> CachyOS</p><p><em>Desktop</em> Hyprland</p><p><em>Shell</em> Quickshell</p></div>',
+    '<div><p><em>~/Dotfiles</em> ./install.sh</p><p class="big">Dotfiles</p><p><em>Device</em> desktop</p><p><em>OS</em> Arch Linux</p><p><em>Desktop</em> Hyprland</p><p><em>Shell</em> Quickshell</p></div>',
     `<div>${bind('Super Return', 'Open terminal')}${bind('Super Q', 'Close window')}${bind('Super Space', 'Start menu')}${bind('Super Shift W', 'Wallpaper picker')}${bind('Super A', 'Quick access menu')}${bind('Super /', 'Keybinds')}</div>`,
     `<div class="shades">${[0, 1, 2, 3, 4].map((i) => `<i style="background:var(--s${i})"></i>`).join('')}</div>`,
     '<div><p><em>Modules</em></p><p>Keyboard lighting</p><p>Mouse lighting</p><p>Case fans</p><p>Cooler screen</p><p>Deskflow</p></div>',
