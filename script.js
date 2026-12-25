@@ -5,14 +5,38 @@ function press(group, button) {
   for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', b === button);
 }
 
-// Run a frame loop only while the element is on screen.
+// Run a frame loop only while the element is on screen and motion isn't paused.
+let paused = false;
+const loops = [];
 function whileVisible(el, frame) {
-  let id = 0;
+  let id = 0, visible = false;
   const loop = (t) => { frame(t); id = requestAnimationFrame(loop); };
-  new IntersectionObserver(([e]) => {
+  const update = () => {
     cancelAnimationFrame(id);
-    if (e.isIntersecting) id = requestAnimationFrame(loop);
-  }).observe(el);
+    if (visible && !paused) id = requestAnimationFrame(loop);
+  };
+  loops.push(update);
+  new IntersectionObserver((entries) => { visible = entries.at(-1).isIntersecting; update(); }).observe(el);
+}
+
+// Pause button for the visualizer and belts. Reduced motion never starts them.
+if (!calm) {
+  const button = $('#motion');
+  const show = () => {
+    const label = paused ? 'Play animations' : 'Pause animations';
+    button.title = label;
+    button.setAttribute('aria-label', label);
+    button.innerHTML = `<svg viewBox="0 0 14 14" aria-hidden="true"><path d="${paused ? 'M2 0l11 7-11 7z' : 'M1 0h4v14H1zM9 0h4v14H9z'}"/></svg>`;
+  };
+  try { paused = localStorage.getItem('paused') === 'true'; } catch {}
+  button.onclick = () => {
+    paused = !paused;
+    show();
+    for (const update of loops) update();
+    try { localStorage.setItem('paused', paused); } catch {}
+  };
+  show();
+  button.hidden = false;
 }
 
 /* ---------- Wallpaper, bar and visualizer ---------- */
@@ -160,6 +184,11 @@ const KEYS = [["Esc","escape",72,29,28,28],["F1","f1",127,29,28,28],["F2","f2",1
     PageDown: 'pagedown', Home: 'home', End: 'end',
   };
   const find = (code) => byName[codes[code] || code.replace(/^(Key|Digit)/, '').toLowerCase()];
+  // With the keyboard focused, keys that would scroll the page or open the browser's search only paint.
+  const captured = /^(Space|Arrow.*|Page.*|Home|End|Quote|Slash)$/;
+  board.addEventListener('keydown', (e) => {
+    if (captured.test(e.code) && !e.ctrlKey && !e.metaKey && !e.altKey) e.preventDefault();
+  });
   addEventListener('keydown', (e) => { const el = find(e.code); if (el) { paint(el); el.classList.add('down'); } });
   addEventListener('keyup', (e) => find(e.code)?.classList.remove('down'));
   addEventListener('blur', () => { for (const el of board.children) el.classList.remove('down'); });
@@ -357,8 +386,9 @@ const KEYS = [["Esc","escape",72,29,28,28],["F1","f1",127,29,28,28],["F2","f2",1
       Object.assign(el.style, { left: `${x}%`, top: `${y}%`, width: `${tw}%`, height: `${th}%` });
       x = nx; y = ny;
     });
-    $('#win-open').disabled = open.length === APPS.length;
-    $('#win-close').disabled = !open.length;
+    // Not the disabled property, which would drop keyboard focus.
+    $('#win-open').setAttribute('aria-disabled', open.length === APPS.length);
+    $('#win-close').setAttribute('aria-disabled', !open.length);
   };
   const focus = (win) => { for (const o of open) o.el.classList.toggle('focus', o === win); };
   const openWindow = () => {
