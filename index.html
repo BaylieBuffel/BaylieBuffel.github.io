@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Baylie Buffel: Linux tools, mods and music</title>
-  <meta name="description" content="Projects by Baylie Buffel: Linux drivers for a Womier SK80 keyboard and an ASUS cooler screen, a Satisfactory mod, a Steam Deck plugin, and electronic music.">
+  <meta name="description" content="Projects by Baylie Buffel: Linux drivers for a Womier SK80 keyboard and an ASUS cooler screen, game mods, Steam and Steam Deck plugins, and electronic music.">
   <meta property="og:title" content="Baylie Buffel">
-  <meta property="og:description" content="Linux drivers, a Satisfactory mod, a Steam Deck plugin, and electronic music.">
+  <meta property="og:description" content="Linux drivers, game mods, Steam and Steam Deck plugins, and electronic music.">
   <meta property="og:url" content="https://bayliebuffel.com/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://bayliebuffel.com/social.png">
@@ -17,7 +17,7 @@
   <meta name="theme-color" content="#35152B">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2335152B'/%3E%3Crect x='5' y='4' width='22' height='20' fill='%23FFB199'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -27,12 +27,13 @@
   <nav class="topbar" aria-label="Main">
     <ul class="spaces" id="spaces">
       <li><a href="#home"><b>1</b> <span>Home</span></a></li>
-      <li><a href="#keyboard"><b>2</b> <span>Keyboard</span></a></li>
-      <li><a href="#cooler"><b>3</b> <span>Cooler</span></a></li>
-      <li><a href="#belts-mod"><b>4</b> <span>Belts</span></a></li>
-      <li><a href="#deskflow"><b>5</b> <span>Deskflow</span></a></li>
-      <li><a href="#dotfiles"><b>6</b> <span>Dotfiles</span></a></li>
-      <li><a href="#music"><b>7</b> <span>Music</span></a></li>
+      <li><a href="#dotfiles"><b>2</b> <span>Dotfiles</span></a></li>
+      <li><a href="#keyboard"><b>3</b> <span>Keyboard</span></a></li>
+      <li><a href="#cooler"><b>4</b> <span>Cooler</span></a></li>
+      <li><a href="#belts-mod"><b>5</b> <span>Belts</span></a></li>
+      <li><a href="#deskflow"><b>6</b> <span>Deskflow</span></a></li>
+      <li><a href="#addons"><b>7</b> <span>Add-ons</span></a></li>
+      <li><a href="#music"><b>8</b> <span>Music</span></a></li>
     </ul>
     <div class="papers" role="group" aria-label="Wallpaper"></div>
     <button class="motion" id="motion" type="button" hidden></button>
@@ -51,6 +52,36 @@
   </header>
 
   <main id="projects" tabindex="-1">
+    <article class="space dotfiles" id="dotfiles" aria-labelledby="dots">
+      <div class="win desk-win">
+      <div class="desk" id="desk" role="img" aria-label="Drawing of a tiled Hyprland desktop. Its colours follow the chosen wallpaper.">
+        <div class="walls"></div>
+        <div class="cava"></div>
+        <div class="bar"><span class="spaces"><b>1</b><i>2</i><i>3</i></span><span class="clock"></span></div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="desk-tools">
+        <div class="papers" role="group" aria-label="Wallpaper"></div>
+        <p>Pick a wallpaper and this whole site follows its colours.</p>
+        <div class="choices">
+          <button type="button" id="win-open">Open a window</button>
+          <button type="button" id="win-close">Close a window</button>
+        </div>
+      </div>
+      </div>
+      <div class="split">
+        <div class="win">
+          <h2 id="dots">Dotfiles</h2>
+          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/Dotfiles">View Dotfiles on GitHub</a></p>
+        </div>
+        <div class="win copy">
+          <p>The minimal Hyprland and Quickshell setup I run on my Arch desktop PC and my Steam Deck. One installer lets you pick the device and the modules you want.</p>
+          <p>A new wallpaper recolours the window borders, the bar and the apps. With the right modules, the keyboard, mouse and case fans change too.</p>
+          <p>There’s also <a href="https://github.com/BaylieBuffel/Keyboard-keyd-conf">Keyboard-keyd-conf</a>, a keyd config for the Womier SK80 that makes the top row send F1 to F12 instead of media and brightness keys.</p>
+        </div>
+      </div>
+    </article>
+
     <article class="space keyboard" id="keyboard" aria-labelledby="sk80">
       <div class="win board-win">
         <div class="board" id="board" role="application" tabindex="0" aria-label="Interactive drawing of the Womier SK80 keyboard. Keys light up when you type or drag across them. Press Tab to leave."></div>
@@ -128,35 +159,63 @@
       </div>
     </article>
 
-    <article class="space dotfiles" id="dotfiles" aria-labelledby="dots">
-      <div class="win desk-win">
-      <div class="desk" id="desk" role="img" aria-label="Drawing of a tiled Hyprland desktop. Its colours follow the chosen wallpaper.">
-        <div class="walls"></div>
-        <div class="cava"></div>
-        <div class="bar"><span class="spaces"><b>1</b><i>2</i><i>3</i></span><span class="clock"></span></div>
-        <div class="tiles" id="tiles"></div>
-      </div>
-      <div class="desk-tools">
-        <div class="papers" role="group" aria-label="Wallpaper"></div>
-        <p>Pick a wallpaper and this whole site follows its colours.</p>
-        <div class="choices">
-          <button type="button" id="win-open">Open a window</button>
-          <button type="button" id="win-close">Close a window</button>
-        </div>
-      </div>
-      </div>
-      <div class="split">
-        <div class="win">
-          <h2 id="dots">Dotfiles</h2>
-          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/Dotfiles">View Dotfiles on GitHub</a></p>
+    <section class="space addons" id="addons" aria-label="Add-ons">
+      <article aria-labelledby="susp">
+        <div class="win stage">
+          <svg id="suspend-demo" viewBox="0 0 320 180" role="img" aria-label="A Steam Deck playing a suspend animation">
+            <rect class="shell" x="8" y="22" width="304" height="136" rx="36"/>
+            <rect class="screen" x="66" y="34" width="188" height="112" rx="3"/>
+            <g id="suspend-film"><circle id="suspend-moon" cx="160" cy="84" r="24"/><rect id="suspend-bar" x="66" y="140" width="188" height="6"/></g>
+            <circle class="stick" cx="38" cy="66" r="13"/><circle class="stick" cx="282" cy="66" r="13"/>
+            <rect class="stick" x="26" y="94" width="24" height="24" rx="4"/><rect class="stick" x="270" y="94" width="24" height="24" rx="4"/>
+          </svg>
+          <div class="choices" id="suspend-modes" role="group" aria-label="Sleep timing">
+            <button type="button" aria-pressed="false">Steam’s timing</button>
+            <button type="button" aria-pressed="true">Full animation</button>
+          </div>
+          <p class="note" id="suspend-note" aria-live="polite">Pick one to put the Deck to sleep.</p>
         </div>
         <div class="win copy">
-          <p>The minimal Hyprland and Quickshell setup I run on my Arch desktop PC and my Steam Deck. One installer lets you pick the device and the modules you want.</p>
-          <p>A new wallpaper recolours the window borders, the bar and the apps. With the right modules, the keyboard, mouse and case fans change too.</p>
-          <p>There’s also <a href="https://github.com/BaylieBuffel/Keyboard-keyd-conf">Keyboard-keyd-conf</a>, a keyd config for the Womier SK80 that makes the top row send F1 to F12 instead of media and brightness keys.</p>
+          <h2 id="susp">Full Suspend Animation</h2>
+          <p>Steam puts the Deck to sleep after a fixed 0.9 seconds or so, even if your custom suspend animation is longer. This Decky plugin reads the video’s length and lets it finish first.</p>
+          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/decky-plugin-for-suspend-animation">View the suspend plugin on GitHub</a></p>
         </div>
-      </div>
-    </article>
+      </article>
+      <article aria-labelledby="steam">
+        <div class="win stage">
+          <div class="glass" id="glass" role="img" aria-label="A Steam window on top of a desktop wallpaper">
+            <div class="walls"></div>
+            <div class="glass-win"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="choices" id="backdrops" role="group" aria-label="Window backdrop">
+            <button type="button" aria-pressed="false">Solid</button>
+            <button type="button" aria-pressed="true">Desktop</button>
+          </div>
+          <p class="note">Desktop lets your wallpaper show through.</p>
+        </div>
+        <div class="win copy">
+          <h2 id="steam">Steam Enhanced Linux Companion</h2>
+          <p>A Millennium plugin that makes the Steam Enhanced theme’s see-through windows work on Linux. Your compositor adds the blur. Tested on Hyprland.</p>
+          <p>Unofficial. The theme is <a href="https://github.com/NVHT/Steam-Enhanced">Steam Enhanced by NVHT</a>.</p>
+          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/steam-enhanced-linux-companion">View the companion on GitHub</a></p>
+        </div>
+      </article>
+      <article aria-labelledby="intern">
+        <div class="win stage">
+          <svg id="lobby" viewBox="0 0 320 180" role="img" aria-label="A two-player lobby"></svg>
+          <div class="choices" id="intern-modes" role="group" aria-label="The Intern">
+            <button type="button" aria-pressed="false">Intern off</button>
+            <button type="button" aria-pressed="true">Intern on</button>
+          </div>
+          <p class="note" id="intern-note" aria-live="polite"></p>
+        </div>
+        <div class="win copy">
+          <h2 id="intern">Intern Auto Join</h2>
+          <p>An add-on for the AI Companion mod in Stick It to the Stickman. The Intern joins the co-op lobby as Player 2 and picks a random unlocked character, which the mod doesn’t do by itself.</p>
+          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/InternAutoJoin">View InternAutoJoin on GitHub</a></p>
+        </div>
+      </article>
+    </section>
 
     <section class="space music" id="music" aria-labelledby="mus">
       <div class="win"><h2 id="mus">I make music too</h2></div>
@@ -171,6 +230,6 @@
     <p>Unofficial projects, not affiliated with Womier, ASUS, Coffee Stain or Valve.</p>
   </footer>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

@@ -309,6 +309,36 @@ main:focus { outline: none; }
 .papers [aria-pressed="true"] { box-shadow: 0 0 0 3px var(--deep), 0 0 0 6px var(--accent); }
 .papers button:focus-visible { outline-offset: 7px; }
 
+/* Add-ons: three small demos, with their rows lined up */
+.addons { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; }
+.addons article { display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: var(--gap); min-width: 0; }
+.addons .stage { min-height: 0; justify-content: space-between; }
+.addons .copy { display: flex; flex-direction: column; }
+.addons .copy .actions { margin-top: auto; padding-top: 0.6em; }
+.addons h2 { font-size: clamp(1.5rem, 2.1vw, 2.1rem); margin-bottom: 0.6em; }
+.addons .note { min-height: 3em; }
+#suspend-moon { fill: var(--s4); transform-origin: 160px 84px; }
+#suspend-bar { fill: var(--accent); transform-origin: 66px 0; }
+#suspend-demo.asleep .screen { fill: #000; }
+#suspend-demo.asleep #suspend-film { display: none; }
+.glass { position: relative; width: 100%; max-width: 720px; aspect-ratio: 16 / 9; overflow: hidden; border: 6px solid var(--device); }
+.glass-win {
+  position: absolute;
+  inset: 12% 10%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6%;
+  padding: 6%;
+  border: 2px solid var(--accent);
+  background: var(--deep);
+  transition: background-color 0.35s;
+}
+.glass-win i { background: rgb(255 255 255 / 0.25); }
+.glass.clear .glass-win { background: color-mix(in srgb, var(--deep) 45%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+#lobby .slot { fill: var(--deep); }
+#lobby .man { fill: none; stroke: var(--c); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+#lobby text { fill: #fff; font-size: 15px; font-weight: 600; text-anchor: middle; }
+
 .music { grid-template-columns: 1fr 1.6fr; }
 .music .copy { font-size: 1.3rem; }
 
@@ -330,6 +360,7 @@ footer p { margin: 0 0 0.4em; }
 @media (max-width: 820px) {
   .space { grid-template-columns: minmax(0, 1fr); }
   .split { grid-template-columns: minmax(0, 1fr); }
+  .addons { grid-template-rows: none; }
   .belts .stage { order: 0; }
   .hero { grid-template-rows: 1fr auto auto; }
   .hero .title, .hero .lede { grid-column: 1; grid-row: auto; min-height: 0; }

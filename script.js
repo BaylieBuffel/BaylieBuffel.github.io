@@ -431,3 +431,62 @@ const KEYS = [["Esc","escape",72,29,28,28],["F1","f1",127,29,28,28],["F2","f2",1
   }, { threshold: 0.35 });
   intro.observe(desk);
 }
+
+/* ---------- Add-ons ---------- */
+{
+  // Suspend: a 4 second video, cut off at 0.9 seconds unless the plugin waits for it.
+  const VIDEO = 4000;
+  const demo = $('#suspend-demo'), modes = $('#suspend-modes'), note = $('#suspend-note');
+  let run = 0;
+  const draw = (t) => {
+    $('#suspend-bar').style.transform = `scaleX(${t / VIDEO})`;
+    $('#suspend-moon').style.transform = `scale(${1 - 0.8 * t / VIDEO})`;
+  };
+  const sleepAt = (end) => {
+    draw(end);
+    demo.classList.add('asleep');
+    note.textContent = end < VIDEO ? 'Asleep after 0.9 seconds. The 4 second video was cut off.' : 'Asleep after 4 seconds. The whole video played.';
+  };
+  [900, VIDEO].forEach((end, i) => {
+    const button = modes.children[i];
+    button.onclick = () => {
+      press(modes, button);
+      cancelAnimationFrame(run);
+      if (calm) return sleepAt(end);
+      demo.classList.remove('asleep');
+      note.textContent = 'Playing a 4 second video…';
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.max(0, now - start);
+        if (t >= end) return sleepAt(end);
+        draw(t);
+        run = requestAnimationFrame(step);
+      };
+      run = requestAnimationFrame(step);
+    };
+  });
+  draw(0);
+}
+{
+  const glass = $('#glass'), group = $('#backdrops');
+  [...group.children].forEach((button, i) => {
+    button.onclick = () => { press(group, button); glass.classList.toggle('clear', i === 1); };
+  });
+  glass.classList.add('clear');
+}
+{
+  // The Intern never picks the same character as Player 1.
+  const COLOURS = ['#ffd166', '#7ee0ff', '#ff8fab', '#b8f07a'];
+  const group = $('#intern-modes');
+  const slot = (x, name, colour) => `<rect class="slot" x="${x}" y="8" width="144" height="164"/><text x="${x + 72}" y="158">${name}</text>`
+    + (colour ? `<g class="man" style="--c:${colour}"><circle cx="${x + 72}" cy="42" r="14"/><path d="M${x + 72} 56v42M${x + 46} 76h52M${x + 52} 134l20-36 20 36"/></g>` : '');
+  let last = 0;
+  const show = (on) => {
+    press(group, group.children[+on]);
+    if (on) last = 1 + (last + Math.floor(Math.random() * 2)) % 3;
+    $('#lobby').innerHTML = slot(8, 'Player 1', COLOURS[0]) + slot(168, on ? 'The Intern' : 'Empty', on && COLOURS[last]);
+    $('#intern-note').textContent = on ? 'The Intern joined and picked a character.' : 'Player 2’s slot stays empty.';
+  };
+  [...group.children].forEach((button, i) => { button.onclick = () => show(i === 1); });
+  show(true);
+}
