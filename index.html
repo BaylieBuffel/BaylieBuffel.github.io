@@ -27,11 +27,11 @@
   <nav class="topbar" aria-label="Main">
     <ul class="spaces" id="spaces">
       <li><a href="#home"><b>1</b> <span>Home</span></a></li>
-      <li><a href="#keyboard"><b>2</b> <span>Keyboard</span></a></li>
-      <li><a href="#cooler"><b>3</b> <span>Cooler</span></a></li>
-      <li><a href="#belts-mod"><b>4</b> <span>Belts</span></a></li>
-      <li><a href="#deskflow"><b>5</b> <span>Deskflow</span></a></li>
-      <li><a href="#dotfiles"><b>6</b> <span>Dotfiles</span></a></li>
+      <li><a href="#dotfiles"><b>2</b> <span>Dotfiles</span></a></li>
+      <li><a href="#keyboard"><b>3</b> <span>Keyboard</span></a></li>
+      <li><a href="#cooler"><b>4</b> <span>Cooler</span></a></li>
+      <li><a href="#belts-mod"><b>5</b> <span>Belts</span></a></li>
+      <li><a href="#deskflow"><b>6</b> <span>Deskflow</span></a></li>
       <li><a href="#music"><b>7</b> <span>Music</span></a></li>
     </ul>
     <div class="papers" role="group" aria-label="Wallpaper"></div>
@@ -51,6 +51,36 @@
   </header>
 
   <main id="projects" tabindex="-1">
+    <article class="space dotfiles" id="dotfiles" aria-labelledby="dots">
+      <div class="win desk-win">
+      <div class="desk" id="desk" role="img" aria-label="Drawing of a tiled Hyprland desktop. Its colours follow the chosen wallpaper.">
+        <div class="walls"></div>
+        <div class="cava"></div>
+        <div class="bar"><span class="spaces"><b>1</b><i>2</i><i>3</i></span><span class="clock"></span></div>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="desk-tools">
+        <div class="papers" role="group" aria-label="Wallpaper"></div>
+        <p>Pick a wallpaper and this whole site follows its colours.</p>
+        <div class="choices">
+          <button type="button" id="win-open">Open a window</button>
+          <button type="button" id="win-close">Close a window</button>
+        </div>
+      </div>
+      </div>
+      <div class="split">
+        <div class="win">
+          <h2 id="dots">Dotfiles</h2>
+          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/Dotfiles">View Dotfiles on GitHub</a></p>
+        </div>
+        <div class="win copy">
+          <p>The minimal Hyprland and Quickshell setup I run on my Arch desktop PC and my Steam Deck. One installer lets you pick the device and the modules you want.</p>
+          <p>A new wallpaper recolours the window borders, the bar and the apps. With the right modules, the keyboard, mouse and case fans change too.</p>
+          <p>There’s also <a href="https://github.com/BaylieBuffel/Keyboard-keyd-conf">Keyboard-keyd-conf</a>, a keyd config for the Womier SK80 that makes the top row send F1 to F12 instead of media and brightness keys.</p>
+        </div>
+      </div>
+    </article>
+
     <article class="space keyboard" id="keyboard" aria-labelledby="sk80">
       <div class="win board-win">
         <div class="board" id="board" role="application" tabindex="0" aria-label="Interactive drawing of the Womier SK80 keyboard. Keys light up when you type or drag across them. Press Tab to leave."></div>
@@ -125,36 +155,6 @@
         <p>Deskflow shares one mouse and keyboard between computers. This Decky plugin starts it when your Steam Deck enters Gaming Mode.</p>
         <p>Choose whether the Deck connects to another computer or accepts connections, set the address, and start, stop or restart it, all from the Decky panel.</p>
         <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/deskyflow-decky">View deskyflow-decky on GitHub</a></p>
-      </div>
-    </article>
-
-    <article class="space dotfiles" id="dotfiles" aria-labelledby="dots">
-      <div class="win desk-win">
-      <div class="desk" id="desk" role="img" aria-label="Drawing of a tiled Hyprland desktop. Its colours follow the chosen wallpaper.">
-        <div class="walls"></div>
-        <div class="cava"></div>
-        <div class="bar"><span class="spaces"><b>1</b><i>2</i><i>3</i></span><span class="clock"></span></div>
-        <div class="tiles" id="tiles"></div>
-      </div>
-      <div class="desk-tools">
-        <div class="papers" role="group" aria-label="Wallpaper"></div>
-        <p>Pick a wallpaper and this whole site follows its colours.</p>
-        <div class="choices">
-          <button type="button" id="win-open">Open a window</button>
-          <button type="button" id="win-close">Close a window</button>
-        </div>
-      </div>
-      </div>
-      <div class="split">
-        <div class="win">
-          <h2 id="dots">Dotfiles</h2>
-          <p class="actions"><a class="button" href="https://github.com/BaylieBuffel/Dotfiles">View Dotfiles on GitHub</a></p>
-        </div>
-        <div class="win copy">
-          <p>The minimal Hyprland and Quickshell setup I run on my Arch desktop PC and my Steam Deck. One installer lets you pick the device and the modules you want.</p>
-          <p>A new wallpaper recolours the window borders, the bar and the apps. With the right modules, the keyboard, mouse and case fans change too.</p>
-          <p>There’s also <a href="https://github.com/BaylieBuffel/Keyboard-keyd-conf">Keyboard-keyd-conf</a>, a keyd config for the Womier SK80 that makes the top row send F1 to F12 instead of media and brightness keys.</p>
-        </div>
       </div>
     </article>
 
